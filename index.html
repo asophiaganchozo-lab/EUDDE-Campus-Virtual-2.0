@@ -4,22 +4,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eaf7ff">
+  <meta name="theme-color" content="#6428b5">
   <meta name="description" content="EUDDE Campus Virtual - Plataforma educativa">
   <title>EUDDE Campus Virtual</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(80, 35, 150, .15));
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #54209b;
+      letter-spacing: .5px;
+    }
+
+    .brand-name small {
+      font-size: 12px;
+      font-weight: 600;
+      color: #9170bb;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 500px) {
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-icon">E</span>
-      <span>EUDDE <small>Campus Virtual</small></span>
+    <a class="brand" href="#inicio" aria-label="EUDDE Campus Virtual - Inicio">
+
+      <svg class="brand-logo" viewBox="0 0 64 64"
+           xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Computadora con birrete y libro abierto">
+
+        <defs>
+          <linearGradient id="purpleLogo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a77bea"/>
+            <stop offset="100%" stop-color="#54209b"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Birrete -->
+        <path d="M5 16 L32 5 L59 16 L32 27 Z"
+              fill="url(#purpleLogo)" stroke="#42127e"
+              stroke-width="2" stroke-linejoin="round"/>
+        <path d="M18 21 L18 28 Q32 39 46 28 L46 21"
+              fill="#7136b6" stroke="#42127e" stroke-width="2"/>
+        <path d="M57 17 L57 31"
+              stroke="#7b43c1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="57" cy="33" r="3" fill="#c49af5"/>
+
+        <!-- Pantalla de computadora -->
+        <rect x="10" y="29" width="44" height="25" rx="4"
+              fill="#eee3ff" stroke="#6428b5" stroke-width="3"/>
+        <rect x="14" y="33" width="36" height="17" rx="2"
+              fill="#ffffff"/>
+
+        <!-- Libro abierto -->
+        <path d="M17 39 Q25 35 32 42 Q39 35 47 39
+                 L47 46 Q39 43 32 49 Q25 43 17 46 Z"
+              fill="#c6a5f2" stroke="#6428b5"
+              stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M32 42 L32 49"
+              stroke="#6428b5" stroke-width="1.5"/>
+
+        <!-- Base de computadora -->
+        <path d="M6 56 Q32 60 58 56 L54 60
+                 L10 60 Z"
+              fill="url(#purpleLogo)" stroke="#42127e"
+              stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+
+      <span class="brand-name">
+        EUDDE
+        <small>Campus Virtual</small>
+      </span>
     </a>
+
     <nav>
       <a href="#inicio">Inicio</a>
       <a href="#cursos">Cursos</a>
       <a href="#nosotros">Nosotros</a>
     </nav>
+
     <a class="login-link" href="#cursos">Ingresar</a>
   </header>
 
@@ -35,6 +127,7 @@
         </p>
         <a class="primary-button" href="#cursos">Explorar cursos</a>
       </div>
+
       <div class="hero-image">
         <img
           src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900"
@@ -61,6 +154,7 @@
       </div>
 
       <div class="course-grid">
+
         <article class="course-card">
           <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
                alt="Aula escolar">
@@ -112,6 +206,7 @@
             </button>
           </div>
         </article>
+
       </div>
     </section>
 
@@ -121,11 +216,13 @@
         <h3>Clases y módulos</h3>
         <p>Contenido organizado para aprender paso a paso.</p>
       </div>
+
       <div>
         <span>✏️</span>
         <h3>Actividades</h3>
         <p>Practica lo aprendido con diferentes actividades.</p>
       </div>
+
       <div>
         <span>🏆</span>
         <h3>Evaluaciones</h3>
@@ -135,10 +232,33 @@
   </main>
 
   <footer>
-    <div class="brand">
-      <span class="brand-icon">E</span>
-      <span>EUDDE <small>Campus Virtual</small></span>
-    </div>
+    <a class="brand" href="#inicio">
+      <svg class="brand-logo" viewBox="0 0 64 64"
+           xmlns="http://www.w3.org/2000/svg"
+           aria-label="Logo EUDDE">
+
+        <path d="M5 16 L32 5 L59 16 L32 27 Z"
+              fill="#7136b6" stroke="#42127e" stroke-width="2"/>
+        <path d="M18 21 L18 28 Q32 39 46 28 L46 21"
+              fill="#7136b6" stroke="#42127e" stroke-width="2"/>
+        <rect x="10" y="29" width="44" height="25" rx="4"
+              fill="#eee3ff" stroke="#6428b5" stroke-width="3"/>
+        <rect x="14" y="33" width="36" height="17" rx="2"
+              fill="#ffffff"/>
+        <path d="M17 39 Q25 35 32 42 Q39 35 47 39
+                 L47 46 Q39 43 32 49 Q25 43 17 46 Z"
+              fill="#c6a5f2" stroke="#6428b5" stroke-width="1.8"/>
+        <path d="M32 42 L32 49" stroke="#6428b5" stroke-width="1.5"/>
+        <path d="M6 56 Q32 60 58 56 L54 60 L10 60 Z"
+              fill="#7136b6" stroke="#42127e" stroke-width="1.5"/>
+      </svg>
+
+      <span class="brand-name">
+        EUDDE
+        <small>Campus Virtual</small>
+      </span>
+    </a>
+
     <p>© 2026 EUDDE Campus Virtual. Todos los derechos reservados.</p>
   </footer>
 
