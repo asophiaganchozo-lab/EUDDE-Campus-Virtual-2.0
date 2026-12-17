@@ -1,1088 +1,570 @@
 
-/* =====================================================
+/* =========================================================
    EUDDE CAMPUS VIRTUAL
-   Página principal con 15 materias
-   Actividades: 10 preguntas
-   Examen final: 10 preguntas
-   Calificación sobre 10
-===================================================== */
-
-const EUDDE = {
-  notaMaxima: 10,
-  preguntasActividad: 10,
-  preguntasExamen: 10,
-  materia: "",
-  temaActual: "",
-  evaluacionActual: [],
-  respuestas: [],
-  tipoEvaluacion: "",
-  temaEvaluacion: "",
-  historial: JSON.parse(localStorage.getItem("eudde_historial") || "[]")
-};
-
-/* =====================================================
-   LAS 15 MATERIAS
-===================================================== */
+   15 MATERIAS - 75 MODULOS
+   Clases, ejemplos, videos y actividades
+========================================================= */
 
 const materias = [
-  {
-    nombre: "Programación y Desarrollo de Software",
-    imagen: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Lógica y algoritmos",
-      "Variables y tipos de datos",
-      "Condicionales y bucles",
-      "Programación en Python",
-      "Programación orientada a objetos"
-    ]
-  },
-  {
-    nombre: "Diseño y Desarrollo Web",
-    imagen: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Introducción al desarrollo web",
-      "HTML y estructura de páginas",
-      "CSS y diseño visual",
-      "JavaScript básico",
-      "Diseño web responsive"
-    ]
-  },
-  {
-    nombre: "Bases de Datos",
-    imagen: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Introducción a las bases de datos",
-      "Modelo entidad-relación",
-      "Tablas y relaciones",
-      "Lenguaje SQL",
-      "Consultas y organización de datos"
-    ]
-  },
-  {
-    nombre: "Sistemas Operativos",
-    imagen: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Introducción a los sistemas operativos",
-      "Windows y Linux",
-      "Gestión de archivos y carpetas",
-      "Usuarios y permisos",
-      "Administración del sistema"
-    ]
-  },
-  {
-    nombre: "Redes y Conectividad",
-    imagen: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Introducción a las redes",
-      "Redes LAN, WAN y WiFi",
-      "Direcciones IP y DNS",
-      "Modelo OSI y TCP/IP",
-      "Conectividad de redes"
-    ]
-  },
-  {
-    nombre: "Soporte Técnico y Mantenimiento",
-    imagen: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Partes de la computadora",
-      "Mantenimiento preventivo",
-      "Mantenimiento correctivo",
-      "Instalación de programas y drivers",
-      "Diagnóstico y solución de fallas"
-    ]
-  },
-  {
-    nombre: "Aplicaciones Ofimáticas",
-    imagen: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Introducción a las aplicaciones ofimáticas",
-      "Microsoft Word",
-      "Microsoft Excel",
-      "Microsoft PowerPoint",
-      "Herramientas digitales y documentos"
-    ]
-  },
-  {
-    nombre: "Seguridad Informática",
-    imagen: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Fundamentos de seguridad informática",
-      "Virus, malware y phishing",
-      "Contraseñas seguras y autenticación",
-      "Copias de seguridad",
-      "Protección de información"
-    ]
-  },
-  {
-    nombre: "Inteligencia Artificial Aplicada",
-    imagen: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Introducción a la inteligencia artificial",
-      "Tipos de inteligencia artificial",
-      "Herramientas de inteligencia artificial",
-      "Aplicaciones de la inteligencia artificial",
-      "Uso responsable y ético de la IA"
-    ]
-  },
-  {
-    nombre: "Ética, Legislación y Ciudadanía Digital",
-    imagen: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Ética en el entorno digital",
-      "Derechos y responsabilidades digitales",
-      "Privacidad y protección de datos",
-      "Legislación tecnológica",
-      "Ciudadanía y convivencia digital"
-    ]
-  },
-  {
-    nombre: "Matemáticas",
-    imagen: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Funciones",
-      "Función afín",
-      "Ecuaciones y sistemas",
-      "Vectores en el plano",
-      "Estadística y probabilidad"
-    ]
-  },
-  {
-    nombre: "Física",
-    imagen: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Magnitudes y unidades físicas",
-      "Movimiento rectilíneo uniforme",
-      "Movimiento rectilíneo uniformemente variado",
-      "Movimiento circular",
-      "Leyes de Newton"
-    ]
-  },
-  {
-    nombre: "Lengua y Literatura",
-    imagen: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Comprensión lectora",
-      "Géneros literarios",
-      "Movimientos literarios",
-      "Ensayo argumentativo",
-      "Comunicación y expresión escrita"
-    ]
-  },
-  {
-    nombre: "Inglés",
-    imagen: "https://images.unsplash.com/photo-1543109740-4bdb38fda756?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Basic vocabulary",
-      "Present Simple",
-      "Past Simple",
-      "Present Perfect",
-      "Reading and conversation"
-    ]
-  },
-  {
-    nombre: "Emprendimiento y Gestión",
-    imagen: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=85",
-    temas: [
-      "Qué es emprender",
-      "Características del emprendedor",
-      "Ideas y oportunidades de negocio",
-      "Modelo de negocio",
-      "Planificación y gestión"
-    ]
-  }
+{
+ nombre:"Programación y Desarrollo de Software",
+ icono:"💻",
+ imagen:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4",
+ modulos:[
+ ["Introducción a la programación","Algoritmos y lógica","Lenguajes de programación","Variables y tipos de datos","Operadores y expresiones"],
+ ["Estructuras secuenciales","Condicionales","Estructuras repetitivas","Bucles y ciclos","Resolución de problemas"],
+ ["Funciones y procedimientos","Parámetros y argumentos","Arreglos y listas","Cadenas de texto","Organización del código"],
+ ["Programación orientada a objetos","Clases y objetos","Atributos y métodos","Herencia y encapsulamiento","Manejo de errores"],
+ ["Desarrollo de proyectos","Diseño de algoritmos","Pruebas de software","Documentación","Proyecto integrador"]
+ ]
+},
+{
+ nombre:"Diseño y Desarrollo Web",
+ icono:"🌐",
+ imagen:"https://images.unsplash.com/photo-1547658719-da2b51169166",
+ modulos:[
+ ["Introducción al desarrollo web","Estructura de Internet","Funcionamiento de una página web","Navegadores y servidores","Herramientas de desarrollo"],
+ ["Fundamentos de HTML","Etiquetas y atributos","Títulos, párrafos e imágenes","Enlaces y listas","Formularios HTML"],
+ ["Fundamentos de CSS","Selectores y propiedades","Colores y tipografías","Modelo de caja","Diseño adaptable"],
+ ["Introducción a JavaScript","Variables y constantes","Funciones","Eventos","Interactividad web"],
+ ["Creación de sitios web","Estructura de un proyecto","Diseño de interfaces","Pruebas y correcciones","Publicación de páginas"]
+ ]
+},
+{
+ nombre:"Bases de Datos",
+ icono:"🗄️",
+ imagen:"https://images.unsplash.com/photo-1544383835-bda2bc66a55d",
+ modulos:[
+ ["Introducción a las bases de datos","Importancia de la información","Tipos de bases de datos","Sistemas gestores","Organización de datos"],
+ ["Modelo entidad-relación","Entidades y atributos","Relaciones","Claves primarias","Claves foráneas"],
+ ["Introducción a SQL","Creación de tablas","Tipos de datos","Inserción de registros","Consultas SELECT"],
+ ["Administración de bases de datos","Actualización de registros","Eliminación de datos","Filtros y ordenamiento","Relaciones entre tablas"],
+ ["Seguridad y mantenimiento","Copias de seguridad","Usuarios y permisos","Integridad de datos","Proyecto de base de datos"]
+ ]
+},
+{
+ nombre:"Sistemas Operativos",
+ icono:"⚙️",
+ imagen:"https://images.unsplash.com/photo-1518770660439-4636190af475",
+ modulos:[
+ ["Introducción a los sistemas operativos","Funciones principales","Tipos de sistemas operativos","Interfaz de usuario","Componentes básicos"],
+ ["Administración de archivos","Carpetas y directorios","Extensiones de archivos","Permisos","Organización de información"],
+ ["Gestión de procesos","Procesos y tareas","Memoria RAM","Administración del procesador","Multitarea"],
+ ["Instalación y configuración","Requisitos del sistema","Instalación de software","Controladores","Actualizaciones"],
+ ["Mantenimiento del sistema","Herramientas de diagnóstico","Optimización","Protección del sistema","Solución de problemas"]
+ ]
+},
+{
+ nombre:"Redes y Conectividad",
+ icono:"📡",
+ imagen:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
+ modulos:[
+ ["Fundamentos de redes","Concepto de red","Tipos de redes","Topologías","Componentes de red"],
+ ["Modelos de comunicación","Modelo OSI","Modelo TCP/IP","Protocolos","Direcciones IP"],
+ ["Dispositivos de red","Router","Switch","Punto de acceso","Medios de transmisión"],
+ ["Configuración de redes","Configuración IP","Máscara de red","Puerta de enlace","Conectividad"],
+ ["Administración de redes","Diagnóstico","Monitoreo","Seguridad básica","Mantenimiento"]
+ ]
+},
+{
+ nombre:"Soporte Técnico y Mantenimiento",
+ icono:"🛠️",
+ imagen:"https://images.unsplash.com/photo-1581092918056-0c4c3acd3789",
+ modulos:[
+ ["Fundamentos del soporte técnico","Funciones del técnico","Tipos de soporte","Atención al usuario","Diagnóstico inicial"],
+ ["Componentes del computador","Placa madre","Procesador","Memoria RAM","Almacenamiento"],
+ ["Mantenimiento preventivo","Importancia del mantenimiento","Limpieza segura","Revisión del sistema","Buenas prácticas"],
+ ["Mantenimiento correctivo","Identificación de fallas","Problemas de software","Problemas de hardware","Registro de incidencias"],
+ ["Atención y solución de problemas","Comunicación con usuarios","Diagnóstico sistemático","Documentación","Proyecto práctico"]
+ ]
+},
+{
+ nombre:"Aplicaciones Ofimáticas",
+ icono:"📊",
+ imagen:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
+ modulos:[
+ ["Introducción a la ofimática","Herramientas ofimáticas","Productividad digital","Tipos de documentos","Organización de archivos"],
+ ["Procesadores de texto","Formato de documentos","Párrafos y estilos","Tablas e imágenes","Documentos profesionales"],
+ ["Hojas de cálculo","Filas y columnas","Fórmulas básicas","Funciones","Gráficos"],
+ ["Presentaciones digitales","Diseño de diapositivas","Elementos visuales","Transiciones","Exposición efectiva"],
+ ["Trabajo colaborativo","Documentos compartidos","Almacenamiento en nube","Organización de proyectos","Proyecto ofimático"]
+ ]
+},
+{
+ nombre:"Seguridad Informática",
+ icono:"🔐",
+ imagen:"https://images.unsplash.com/photo-1550751827-4bd374c3f58b",
+ modulos:[
+ ["Fundamentos de seguridad informática","Importancia de la seguridad","Confidencialidad","Integridad","Disponibilidad"],
+ ["Amenazas digitales","Malware","Virus informáticos","Phishing","Ingeniería social"],
+ ["Protección de información","Contraseñas seguras","Autenticación","Copias de seguridad","Privacidad"],
+ ["Seguridad en redes","Redes inalámbricas","Conexiones seguras","Actualizaciones","Protección de dispositivos"],
+ ["Cultura de ciberseguridad","Uso responsable de Internet","Protección de datos","Prevención de riesgos","Buenas prácticas"]
+ ]
+},
+{
+ nombre:"Inteligencia Artificial Aplicada",
+ icono:"🤖",
+ imagen:"https://images.unsplash.com/photo-1677442136019-21780ecad995",
+ modulos:[
+ ["Introducción a la inteligencia artificial","Concepto de IA","Historia de la IA","Aplicaciones","Tipos de inteligencia artificial"],
+ ["Aprendizaje automático","Concepto de aprendizaje automático","Datos de entrenamiento","Modelos","Ejemplos cotidianos"],
+ ["Herramientas de inteligencia artificial","Asistentes inteligentes","Generación de contenido","Reconocimiento de imágenes","Automatización"],
+ ["IA y sociedad","Beneficios","Limitaciones","Privacidad","Uso responsable"],
+ ["Proyectos con inteligencia artificial","Identificación de problemas","Diseño de soluciones","Evaluación de resultados","Proyecto integrador"]
+ ]
+},
+{
+ nombre:"Ética, Legislación y Ciudadanía Digital",
+ icono:"⚖️",
+ imagen:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85",
+ modulos:[
+ ["Ciudadanía digital","Concepto de ciudadanía digital","Derechos digitales","Responsabilidades","Participación en Internet"],
+ ["Ética tecnológica","Principios éticos","Respeto digital","Identidad digital","Comportamiento responsable"],
+ ["Legislación digital","Derechos de autor","Propiedad intelectual","Protección de datos","Normas digitales"],
+ ["Convivencia en Internet","Comunicación respetuosa","Ciberacoso y prevención","Huella digital","Privacidad"],
+ ["Responsabilidad tecnológica","Uso consciente de tecnología","Seguridad personal","Impacto social","Proyecto ciudadano"]
+ ]
+},
+{
+ nombre:"Matemáticas",
+ icono:"📐",
+ imagen:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb",
+ modulos:[
+ ["Fundamentos algebraicos","Expresiones algebraicas","Términos semejantes","Operaciones algebraicas","Productos notables"],
+ ["Ecuaciones y sistemas","Ecuaciones lineales","Ecuaciones cuadráticas","Sistemas de ecuaciones","Problemas aplicados"],
+ ["Funciones","Concepto de función","Dominio y recorrido","Función lineal","Función cuadrática"],
+ ["Geometría y trigonometría","Ángulos","Triángulos","Teorema de Pitágoras","Razones trigonométricas"],
+ ["Estadística y probabilidad","Recolección de datos","Tablas de frecuencia","Media, mediana y moda","Probabilidad"]
+ ]
+},
+{
+ nombre:"Física",
+ icono:"⚛️",
+ imagen:"https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa",
+ modulos:[
+ ["Fundamentos de física","Qué estudia la física","Magnitudes físicas","Sistema internacional","Conversión de unidades"],
+ ["Movimiento rectilíneo","Posición y desplazamiento","Velocidad","Aceleración","MRU y MRUV"],
+ ["Movimiento circular","Concepto de movimiento circular","Velocidad angular","Aceleración centrípeta","MCU y MCUV"],
+ ["Leyes de Newton","Primera ley","Segunda ley","Tercera ley","Aplicaciones de las fuerzas"],
+ ["Energía y trabajo","Concepto de trabajo","Energía cinética","Energía potencial","Conservación de la energía"]
+ ]
+},
+{
+ nombre:"Lengua y Literatura",
+ icono:"📚",
+ imagen:"https://images.unsplash.com/photo-1507842217343-583bb7270b66",
+ modulos:[
+ ["Comunicación y lenguaje","Elementos de comunicación","Funciones del lenguaje","Tipos de comunicación","Contexto comunicativo"],
+ ["Comprensión lectora","Ideas principales","Ideas secundarias","Inferencias","Análisis de textos"],
+ ["Gramática y ortografía","Categorías gramaticales","Oración y estructura","Signos de puntuación","Reglas ortográficas"],
+ ["Literatura","Géneros literarios","Movimientos literarios","Autores y obras","Análisis literario"],
+ ["Producción escrita","Párrafo","Ensayo argumentativo","Coherencia y cohesión","Revisión de textos"]
+ ]
+},
+{
+ nombre:"Inglés",
+ icono:"🇬🇧",
+ imagen:"https://images.unsplash.com/photo-1543109740-4bdb38fda756",
+ modulos:[
+ ["Basic English","Alphabet and pronunciation","Greetings","Personal information","Numbers and dates"],
+ ["Grammar foundations","Verb to be","Present simple","Pronouns","Articles"],
+ ["Everyday communication","Daily routines","Family and friends","Places and directions","Questions and answers"],
+ ["Past and future","Past simple","Regular and irregular verbs","Future with going to","Future with will"],
+ ["Practical English","Reading comprehension","Writing paragraphs","Listening practice","Speaking activities"]
+ ]
+},
+{
+ nombre:"Emprendimiento y Gestión",
+ icono:"📈",
+ imagen:"https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+ modulos:[
+ ["Fundamentos del emprendimiento","Concepto de emprendimiento","Características del emprendedor","Identificación de oportunidades","Creatividad"],
+ ["Ideas de negocio","Necesidades del mercado","Propuesta de valor","Clientes","Competencia"],
+ ["Planificación empresarial","Objetivos","Misión y visión","Plan de negocio","Organización"],
+ ["Gestión financiera","Ingresos y gastos","Costos","Presupuestos","Punto de equilibrio"],
+ ["Proyecto emprendedor","Diseño de productos","Estrategias de promoción","Evaluación del proyecto","Presentación final"]
+ ]
+}
 ];
 
-/* =====================================================
-   PREGUNTAS DE ACTIVIDADES Y EXÁMENES
-===================================================== */
+const EUDDE = {
+ materiaActual:null,
+ moduloActual:null,
+ respuestas:[],
+ pregunta:0,
+ correctas:0,
+ tipoEvaluacion:"actividad"
+};
 
-function crearPreguntas(tema, cantidad = 10) {
-  const preguntas = [
-    {
-      pregunta: `¿Qué se debe identificar primero al estudiar ${tema}?`,
-      opciones: [
-        "Su concepto principal",
-        "Su color",
-        "Su tamaño físico",
-        "Su fecha de compra"
-      ],
-      correcta: 0,
-      explicacion: "Para comprender un tema primero se identifica su concepto principal."
-    },
-    {
-      pregunta: `¿Cuál es el propósito de aprender sobre ${tema}?`,
-      opciones: [
-        "Comprender y aplicar sus conocimientos",
-        "Evitar estudiar",
-        "Memorizar sin entender",
-        "No utilizarlo nunca"
-      ],
-      correcta: 0,
-      explicacion: "El aprendizaje permite comprender y aplicar lo estudiado."
-    },
-    {
-      pregunta: `¿Qué ayuda a comprender mejor ${tema}?`,
-      opciones: [
-        "Ejemplos y ejercicios",
-        "Ignorar las explicaciones",
-        "No practicar",
-        "Cambiar el tema"
-      ],
-      correcta: 0,
-      explicacion: "Los ejemplos y ejercicios ayudan a comprender los conceptos."
-    },
-    {
-      pregunta: `¿Qué es importante al resolver una actividad de ${tema}?`,
-      opciones: [
-        "Leer y analizar la pregunta",
-        "Responder al azar",
-        "No revisar",
-        "Ignorar los datos"
-      ],
-      correcta: 0,
-      explicacion: "Leer y analizar permite elegir una respuesta adecuada."
-    },
-    {
-      pregunta: `¿Qué demuestra que se ha comprendido ${tema}?`,
-      opciones: [
-        "Explicar el tema con palabras propias",
-        "Copiar sin entender",
-        "Evitar preguntas",
-        "No realizar ejercicios"
-      ],
-      correcta: 0,
-      explicacion: "Explicar con palabras propias demuestra comprensión."
-    },
-    {
-      pregunta: `¿Qué recurso puede ayudar a estudiar ${tema}?`,
-      opciones: [
-        "Una explicación acompañada de ejemplos",
-        "Una página sin información",
-        "Un archivo vacío",
-        "Una respuesta sin relación"
-      ],
-      correcta: 0,
-      explicacion: "Las explicaciones y los ejemplos apoyan el aprendizaje."
-    },
-    {
-      pregunta: `¿Qué se recomienda hacer después de estudiar ${tema}?`,
-      opciones: [
-        "Practicar y repasar",
-        "Olvidar el contenido",
-        "No revisar",
-        "Dejar las actividades"
-      ],
-      correcta: 0,
-      explicacion: "Practicar y repasar ayuda a reforzar lo aprendido."
-    },
-    {
-      pregunta: `¿Cuál es una buena forma de resolver dudas sobre ${tema}?`,
-      opciones: [
-        "Consultar la explicación y los ejemplos",
-        "Ignorar las dudas",
-        "Responder sin leer",
-        "Abandonar el tema"
-      ],
-      correcta: 0,
-      explicacion: "Revisar la explicación permite aclarar las dudas."
-    },
-    {
-      pregunta: `¿Qué actitud favorece el aprendizaje de ${tema}?`,
-      opciones: [
-        "Participar y practicar",
-        "No prestar atención",
-        "Evitar aprender",
-        "No realizar tareas"
-      ],
-      correcta: 0,
-      explicacion: "La participación y la práctica ayudan al aprendizaje."
-    },
-    {
-      pregunta: `¿Para qué sirve evaluar los conocimientos de ${tema}?`,
-      opciones: [
-        "Identificar lo aprendido y lo que falta reforzar",
-        "Eliminar las clases",
-        "Evitar estudiar",
-        "Cambiar la materia"
-      ],
-      correcta: 0,
-      explicacion: "La evaluación permite reconocer los avances y reforzar dificultades."
-    }
-  ];
+const contenidoEspecial = {
+ "Introducción a la programación": {
+ explicacion:`La programación es el proceso mediante el cual una persona crea instrucciones que una computadora puede interpretar y ejecutar. Estas instrucciones permiten resolver problemas, realizar cálculos, organizar información y desarrollar aplicaciones.
 
-  return preguntas.slice(0, cantidad).map((p, i) => ({
-    ...p,
-    id: i + 1
-  }));
+Programar no consiste únicamente en escribir códigos. Antes de comenzar, es necesario comprender el problema que se desea resolver, identificar los datos que se necesitan y organizar los pasos que permitirán obtener un resultado.
+
+La programación está presente en muchas actividades cotidianas. Las aplicaciones de los teléfonos, las páginas web, los videojuegos, los sistemas bancarios y los programas educativos funcionan gracias a instrucciones desarrolladas por programadores.
+
+Para aprender programación es importante desarrollar el pensamiento lógico. Esto significa analizar situaciones, dividir problemas grandes en partes pequeñas y buscar soluciones ordenadas.
+
+Un programa está formado por instrucciones que se ejecutan siguiendo determinadas reglas. El lenguaje utilizado permite comunicar esas instrucciones a la computadora.`,
+ ejemplo:`Ejemplo: un programa que calcula el promedio de tres calificaciones debe recibir las tres notas, sumarlas y dividir el resultado para tres.
+
+Si las notas son 8, 9 y 10:
+
+Promedio = (8 + 9 + 10) / 3
+
+Promedio = 9
+
+El programa debe seguir esos pasos en el orden correcto.`,
+ resumen:`La programación permite crear soluciones mediante instrucciones. Para programar se necesita comprender el problema, organizar los pasos y utilizar un lenguaje que la computadora pueda interpretar.`
+ },
+ "Fundamentos de HTML": {
+ explicacion:`HTML significa HyperText Markup Language, es decir, lenguaje de marcado de hipertexto. Se utiliza para organizar el contenido de las páginas web.
+
+HTML permite indicar cuáles elementos son títulos, párrafos, imágenes, enlaces, listas y formularios. No es un lenguaje de programación, sino un lenguaje de marcado que define la estructura del documento.
+
+Los elementos HTML se escriben mediante etiquetas. Generalmente una etiqueta tiene una apertura y un cierre. Por ejemplo, el elemento p se utiliza para escribir párrafos.
+
+Una página web básica contiene una estructura principal formada por html, head y body. En head se coloca información del documento, mientras que body contiene los elementos que aparecen en pantalla.
+
+También existen atributos que proporcionan información adicional a las etiquetas. Por ejemplo, el atributo src indica la ubicación de una imagen y href establece el destino de un enlace.`,
+ ejemplo:`Ejemplo de un documento HTML:
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mi primera página</title>
+</head>
+<body>
+  <h1>Bienvenidos</h1>
+  <p>Esta es mi página web.</p>
+</body>
+</html>
+
+El título principal se crea con h1 y el párrafo con p.`,
+ resumen:`HTML organiza el contenido de las páginas web mediante etiquetas y atributos. Es la base estructural de un sitio web y trabaja junto con CSS y JavaScript.`
+ },
+ "Fundamentos de CSS": {
+ explicacion:`CSS significa Cascading Style Sheets y se utiliza para definir la apariencia visual de una página web. Mientras HTML organiza el contenido, CSS permite establecer colores, tamaños, espacios, bordes, fondos y distribución de los elementos.
+
+Una hoja de estilos puede modificar la presentación de muchos elementos al mismo tiempo. Esto facilita mantener un diseño uniforme en todo un sitio web.
+
+CSS utiliza reglas formadas por selectores y declaraciones. El selector indica qué elemento se desea modificar y las declaraciones establecen las propiedades y valores.
+
+Entre sus propiedades más utilizadas están color, background-color, font-size, margin, padding, border y display.
+
+El diseño adaptable o responsive permite que una página se visualice correctamente en diferentes tamaños de pantalla, como computadoras, tabletas y teléfonos.`,
+ ejemplo:`Ejemplo:
+
+h1 {
+  color: purple;
+  font-size: 30px;
+  text-align: center;
 }
 
-/* =====================================================
-   ESTILOS MORADOS Y LAVANDA
-===================================================== */
+Esta regla cambia el color del título, establece su tamaño y lo coloca en el centro.`,
+ resumen:`CSS permite diseñar la apariencia de los sitios web. Sus reglas controlan colores, tamaños, espacios y distribución, además de facilitar diseños adaptables.`
+ },
+ "Introducción a SQL": {
+ explicacion:`SQL significa Structured Query Language y es un lenguaje utilizado para trabajar con bases de datos relacionales. Permite crear estructuras, registrar información, consultar datos y realizar modificaciones.
 
-function instalarEstilos() {
-  if (document.getElementById("eudde-estilos")) return;
+Las bases de datos almacenan información organizada en tablas. Cada tabla contiene columnas que representan características y filas que representan registros.
 
-  const estilo = document.createElement("style");
-  estilo.id = "eudde-estilos";
+SQL permite solicitar información específica mediante consultas. La instrucción SELECT se utiliza para consultar registros, INSERT para agregar información, UPDATE para modificarla y DELETE para eliminarla.
 
-  estilo.textContent = `
-    :root {
-      --morado: #6428b5;
-      --morado-oscuro: #4b168e;
-      --lavanda: #f1e7ff;
-      --lavanda-clara: #faf7ff;
-      --rosa: #f9dceb;
-      --texto: #26334b;
-      --blanco: #ffffff;
-    }
+Las consultas pueden incluir condiciones para obtener solamente los registros que cumplen determinados criterios. También pueden ordenar resultados y relacionar información de diferentes tablas.
 
-    #eudde-app {
-      width: 100%;
-      max-width: 1250px;
-      margin: 20px auto;
-      padding: 20px;
-      color: var(--texto);
-      font-family: Arial, sans-serif;
-    }
+Aprender SQL es importante para el desarrollo de sistemas, páginas web, aplicaciones empresariales y plataformas que necesitan almacenar información.`,
+ ejemplo:`Ejemplo:
 
-    .eudde-titulo {
-      color: var(--morado);
-      font-size: 29px;
-      margin-bottom: 8px;
-    }
+SELECT nombre, edad
+FROM estudiantes
+WHERE edad >= 15;
 
-    .eudde-subtitulo {
-      color: #746985;
-      margin-bottom: 25px;
-      line-height: 1.6;
-    }
+Esta consulta muestra los nombres y edades de estudiantes que tienen 15 años o más.`,
+ resumen:`SQL permite administrar y consultar bases de datos relacionales. Sus instrucciones facilitan insertar, modificar, eliminar y recuperar información.`
+ },
+ "Leyes de Newton": {
+ explicacion:`Las leyes de Newton explican cómo se relacionan las fuerzas con el movimiento de los cuerpos. Son principios fundamentales de la mecánica clásica y permiten comprender situaciones como caminar, empujar un objeto o el movimiento de un vehículo.
 
-    .eudde-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
+La primera ley, conocida como ley de inercia, establece que un cuerpo mantiene su estado de reposo o movimiento rectilíneo uniforme cuando la fuerza neta que actúa sobre él es cero.
 
-    .eudde-materia-card {
-      background: var(--blanco);
-      border: 1px solid #e8def5;
-      border-radius: 17px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(81, 38, 130, 0.09);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+La segunda ley relaciona la fuerza neta, la masa y la aceleración. Indica que la aceleración depende de la fuerza aplicada y de la masa del cuerpo. Se representa mediante la expresión F = m × a.
 
-    .eudde-materia-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 9px 22px rgba(81, 38, 130, 0.15);
-    }
+La tercera ley establece que cuando un cuerpo ejerce una fuerza sobre otro, el segundo ejerce una fuerza de igual magnitud y dirección opuesta sobre el primero. Estas fuerzas actúan sobre cuerpos diferentes.
 
-    .eudde-materia-imagen {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      display: block;
-      background: var(--lavanda);
-    }
+Las leyes permiten analizar numerosos fenómenos de la vida diaria y resolver ejercicios relacionados con fuerzas y movimiento.`,
+ ejemplo:`Ejemplo de la segunda ley:
 
-    .eudde-materia-info {
-      padding: 17px;
-    }
+Un objeto tiene una masa de 4 kg y recibe una fuerza neta de 20 N.
 
-    .eudde-materia-info h3 {
-      color: var(--morado);
-      font-size: 17px;
-      line-height: 1.4;
-      min-height: 48px;
-      margin: 0 0 10px;
-    }
+F = m × a
 
-    .eudde-materia-info p {
-      color: #746985;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
+20 = 4 × a
 
-    .eudde-card {
-      background: white;
-      border: 1px solid #e8def5;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(81, 38, 130, 0.07);
-    }
+a = 20 / 4
 
-    .eudde-card h3 {
-      color: var(--morado);
-      margin-top: 0;
-    }
+a = 5 m/s²`,
+ resumen:`Las tres leyes de Newton explican la inercia, la relación entre fuerza y aceleración y la interacción entre dos cuerpos mediante fuerzas de acción y reacción.`
+ },
+ "Funciones": {
+ explicacion:`En matemáticas, una función es una relación que asigna a cada elemento de un conjunto de entrada exactamente un elemento de salida.
 
-    .eudde-btn {
-      background: var(--morado);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 17px;
-      cursor: pointer;
-      margin: 5px 4px 5px 0;
-      font-weight: bold;
-      transition: background 0.2s;
-    }
+Una función puede representarse mediante una expresión algebraica, una tabla de valores, una gráfica o un diagrama. Generalmente se utiliza la letra f para identificarla.
 
-    .eudde-btn:hover {
-      background: var(--morado-oscuro);
-    }
+El dominio está formado por los valores que puede tomar la variable independiente. El recorrido contiene los valores que se obtienen como resultado.
 
-    .eudde-btn-sec {
-      background: var(--lavanda);
-      color: var(--morado);
-      border: 1px solid #dfcdf7;
-    }
+Las funciones permiten representar relaciones entre cantidades. Por ejemplo, pueden describir el costo de una compra según el número de productos, la distancia recorrida según el tiempo o el crecimiento de una población.
 
-    .eudde-btn-sec:hover {
-      background: #e5d4fb;
-    }
+Para comprender una función es necesario identificar sus variables, reconocer la regla que relaciona los valores y analizar su representación gráfica.`,
+ ejemplo:`Si una función está definida por:
 
-    .eudde-lista {
-      display: grid;
-      gap: 13px;
-    }
+f(x) = 2x + 3
 
-    .eudde-item {
-      padding: 17px;
-      border-radius: 13px;
-      background: var(--lavanda-clara);
-      border: 1px solid #e8def5;
-    }
+Cuando x = 2:
 
-    .eudde-opcion {
-      display: block;
-      padding: 12px;
-      margin: 8px 0;
-      background: #faf7ff;
-      border: 1px solid #e5d9f3;
-      border-radius: 9px;
-      cursor: pointer;
-    }
+f(2) = 2(2) + 3
 
-    .eudde-opcion:hover {
-      background: var(--lavanda);
-    }
+f(2) = 7
 
-    .eudde-opcion input {
-      margin-right: 8px;
-      accent-color: var(--morado);
-    }
+Por lo tanto, el valor de salida es 7.`,
+ resumen:`Una función relaciona valores de entrada con valores de salida. Puede estudiarse mediante expresiones, tablas y gráficas, y sirve para representar situaciones reales.`
+ }
+};
 
-    .eudde-progreso {
-      height: 9px;
-      background: #e9e1f2;
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 12px 0;
-    }
+function obtenerContenido(tema) {
+ if (contenidoEspecial[tema]) return contenidoEspecial[tema];
 
-    .eudde-progreso div {
-      height: 100%;
-      background: var(--morado);
-      transition: width 0.2s;
-    }
+ return {
+  explicacion:`El tema ${tema} forma parte de los conocimientos fundamentales de esta asignatura. Para comprenderlo es importante conocer sus conceptos principales, identificar sus características y reconocer cómo se aplica en diferentes situaciones.
 
-    .eudde-correcta {
-      color: #16834b;
-      font-weight: bold;
-    }
+En el estudio de este contenido se deben analizar las definiciones, los elementos que lo componen y la relación que mantiene con otros conocimientos de la materia.
 
-    .eudde-incorrecta {
-      color: #c43e4b;
-      font-weight: bold;
-    }
+Primero es necesario comprender el significado del tema. Después se deben estudiar sus características, identificar sus componentes y observar ejemplos que permitan reconocer su funcionamiento.
 
-    .eudde-nota {
-      background: var(--lavanda);
-      border-radius: 15px;
-      padding: 20px;
-      margin: 18px 0;
-      text-align: center;
-    }
+Este aprendizaje no debe limitarse a memorizar conceptos. También es importante relacionar la información con situaciones cotidianas, actividades escolares y problemas que puedan resolverse utilizando lo aprendido.
 
-    .eudde-nota h1 {
-      font-size: 48px;
-      color: var(--morado);
-    }
+El conocimiento de ${tema} permite ampliar la comprensión de la asignatura y desarrollar habilidades para analizar información, interpretar situaciones y proponer soluciones.
 
-    @media(max-width: 600px) {
-      #eudde-app {
-        padding: 12px;
-      }
+Durante esta clase se recomienda leer cada apartado con atención, identificar las palabras importantes y elaborar apuntes con las ideas principales.`,
+  ejemplo:`Ejemplo práctico: piensa en una situación cotidiana relacionada con ${tema}. Identifica qué elementos intervienen, qué información necesitas y cómo podrías utilizar los conocimientos de esta clase para comprender o resolver la situación.
 
-      .eudde-titulo {
-        font-size: 23px;
-      }
-
-      .eudde-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .eudde-materia-imagen {
-        height: 115px;
-      }
-
-      .eudde-materia-info {
-        padding: 12px;
-      }
-
-      .eudde-materia-info h3 {
-        font-size: 14px;
-      }
-
-      .eudde-materia-info p {
-        font-size: 12px;
-      }
-
-      .eudde-materia-info .eudde-btn {
-        width: 100%;
-        padding: 9px 5px;
-        font-size: 12px;
-      }
-    }
-  `;
-
-  document.head.appendChild(estilo);
+Después, explica con tus propias palabras qué aprendiste y escribe un ejemplo diferente.`,
+  resumen:`En este módulo se estudia ${tema}, sus conceptos principales, características y aplicaciones. Es importante comprender sus fundamentos y relacionarlos con ejemplos prácticos.`
+ };
 }
 
-/* =====================================================
-   CONTENEDOR PRINCIPAL
-===================================================== */
+function videoUrl(tema) {
+ return "https://www.youtube.com/results?search_query=" +
+ encodeURIComponent(tema + " explicación educativa");
+}
 
 function prepararCatalogo() {
-  /*
-    Reemplaza las antiguas tarjetas de cursos o niveles
-    dentro de la sección de materias, si existe.
-  */
+ let contenedor = document.getElementById("eudde-app");
 
+ if (!contenedor) {
   const seccion = document.querySelector(".courses");
-
-  if (seccion && !document.getElementById("eudde-app")) {
-    seccion.innerHTML = `
-      <div id="eudde-app"></div>
-    `;
+  if (seccion) {
+   seccion.innerHTML = '<div id="eudde-app"></div>';
+   contenedor = document.getElementById("eudde-app");
   }
+ }
 
-  let app = document.getElementById("eudde-app");
+ if (!contenedor) {
+  contenedor = document.createElement("section");
+  contenedor.id = "eudde-app";
+  document.querySelector("main")?.appendChild(contenedor);
+ }
 
-  if (!app) {
-    app = document.createElement("section");
-    app.id = "eudde-app";
-
-    const principal =
-      document.querySelector("main") ||
-      document.querySelector(".container") ||
-      document.body;
-
-    principal.appendChild(app);
-  }
-
-  return app;
+ return contenedor;
 }
 
-function obtenerContenedor() {
-  return prepararCatalogo();
-}
+function estilos() {
+ if (document.getElementById("eudde-estilos")) return;
 
-/* =====================================================
-   PÁGINA PRINCIPAL: LAS 15 MATERIAS
-===================================================== */
+ const style = document.createElement("style");
+ style.id = "eudde-estilos";
+ style.textContent = `
+ #eudde-app{padding:30px 5%;font-family:Arial,sans-serif;color:#26334b}
+ .eudde-titulo{text-align:center;color:#6428b5;margin-bottom:10px}
+ .eudde-subtitulo{text-align:center;color:#777;margin-bottom:25px}
+ .eudde-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+ .eudde-card{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 20px #0001;border:1px solid #eee;transition:.2s}
+ .eudde-card:hover{transform:translateY(-4px)}
+ .eudde-card img{width:100%;height:155px;object-fit:cover}
+ .eudde-card-info{padding:17px}
+ .eudde-card h3{color:#6428b5;min-height:48px}
+ .eudde-btn{background:#6428b5;color:white;border:0;border-radius:9px;padding:12px 18px;cursor:pointer;margin-top:10px;font-weight:bold}
+ .eudde-btn:hover{background:#482087}
+ .eudde-volver{background:#eee3ff;color:#6428b5}
+ .eudde-modulo{background:white;padding:19px;margin:13px 0;border-radius:12px;border:1px solid #e5d8fa}
+ .eudde-leccion{background:white;padding:25px;border-radius:15px;line-height:1.8;box-shadow:0 3px 15px #0001}
+ .eudde-leccion h2,.eudde-leccion h3{color:#6428b5}
+ .eudde-video{display:block;background:#eee3ff;padding:15px;border-radius:10px;color:#6428b5;margin:15px 0;text-decoration:none;font-weight:bold}
+ .eudde-opcion{display:block;background:#f5f0fc;padding:12px;border-radius:8px;margin:9px 0;cursor:pointer}
+ .eudde-opcion input{margin-right:9px}
+ .eudde-texto{white-space:pre-line}
+ @media(max-width:600px){#eudde-app{padding:18px 12px}.eudde-leccion{padding:16px}}
+ `;
+ document.head.appendChild(style);
+}
 
 function mostrarInicio() {
-  EUDDE.materia = "";
-  EUDDE.temaActual = "";
+ const app = prepararCatalogo();
 
-  const app = obtenerContenedor();
-
-  app.innerHTML = `
-    <h1 class="eudde-titulo">Explora nuestras 15 materias</h1>
-
-    <p class="eudde-subtitulo">
-      Bienvenido a EUDDE Campus Virtual.
-      Selecciona una materia y comienza tu aprendizaje.
-    </p>
-
-    <div class="eudde-grid">
-      ${materias.map((materia, indice) => `
-        <div class="eudde-materia-card">
-          <img
-            class="eudde-materia-imagen"
-            src="${materia.imagen}"
-            alt="${materia.nombre}"
-            loading="lazy"
-          >
-
-          <div class="eudde-materia-info">
-            <h3>${materia.nombre}</h3>
-            <p>5 módulos de aprendizaje</p>
-
-            <button
-              class="eudde-btn"
-              onclick="mostrarModulosPorIndice(${indice})"
-            >
-              Entrar a la materia
-            </button>
-          </div>
-        </div>
-      `).join("")}
-    </div>
-
-    <div class="eudde-card" style="margin-top:25px">
-      <h3>Mi progreso</h3>
-      <p>Consulta tus evaluaciones y calificaciones anteriores.</p>
-
-      <button class="eudde-btn eudde-btn-sec"
-        onclick="mostrarHistorial()">
-        Ver historial
-      </button>
-    </div>
-  `;
+ app.innerHTML = `
+ <h1 class="eudde-titulo">Nuestras 15 materias</h1>
+ <p class="eudde-subtitulo">Aprende, practica y desarrolla nuevos conocimientos.</p>
+ <div class="eudde-grid">
+ ${materias.map((m,i)=>`
+ <article class="eudde-card">
+ <img src="${m.imagen}" alt="${m.nombre}" loading="lazy">
+ <div class="eudde-card-info">
+ <h3>${m.icono} ${m.nombre}</h3>
+ <p>5 módulos de aprendizaje.</p>
+ <button class="eudde-btn" onclick="mostrarModulos(${i})">Entrar a la materia</button>
+ </div>
+ </article>`).join("")}
+ </div>`;
 }
 
-/* =====================================================
-   ENTRAR A UNA MATERIA
-===================================================== */
+function mostrarModulos(indice) {
+ EUDDE.materiaActual = indice;
+ const materia = materias[indice];
+ const app = prepararCatalogo();
 
-function mostrarModulosPorIndice(indice) {
-  const materia = materias[indice];
-
-  if (!materia) return;
-
-  EUDDE.materia = materia.nombre;
-  mostrarModulos(materia.nombre);
+ app.innerHTML = `
+ <button class="eudde-btn eudde-volver" onclick="mostrarInicio()">← Volver a materias</button>
+ <h1 class="eudde-titulo">${materia.icono} ${materia.nombre}</h1>
+ <p class="eudde-subtitulo">Selecciona el módulo que deseas estudiar.</p>
+ ${materia.modulos.map((modulo,i)=>`
+ <div class="eudde-modulo">
+ <h3>Módulo ${i+1}: ${modulo[0]}</h3>
+ <p>Esta clase contiene cinco temas de aprendizaje.</p>
+ <button class="eudde-btn" onclick="abrirModulo(${i})">Ver temas</button>
+ </div>`).join("")}`;
 }
-
-function buscarMateria(nombre) {
-  return materias.find(m => m.nombre === nombre);
-}
-
-/* =====================================================
-   MÓDULOS DE CADA MATERIA
-===================================================== */
-
-function mostrarModulos(materia) {
-  const datos = buscarMateria(materia);
-
-  if (!datos) {
-    alert("No se encontró la materia.");
-    mostrarInicio();
-    return;
-  }
-
-  EUDDE.materia = materia;
-
-  const app = obtenerContenedor();
-
-  app.innerHTML = `
-    <button class="eudde-btn eudde-btn-sec"
-      onclick="mostrarInicio()">
-      ← Volver a materias
-    </button>
-
-    <h2 class="eudde-titulo">${datos.nombre}</h2>
-
-    <p class="eudde-subtitulo">
-      Selecciona uno de los cinco módulos de aprendizaje.
-    </p>
-
-    <div class="eudde-lista">
-      ${datos.temas.map((tema, i) => `
-        <div class="eudde-item">
-          <h3>Módulo ${i + 1}: ${tema}</h3>
-          <p>Clase, ejemplos y actividad de aprendizaje.</p>
-
-          <button class="eudde-btn"
-            onclick="abrirModulo(${i})">
-            Abrir módulo
-          </button>
-        </div>
-      `).join("")}
-    </div>
-
-    <div class="eudde-card" style="margin-top:20px">
-      <h3>Examen final de la materia</h3>
-      <p>10 preguntas · Nota máxima: 10/10.</p>
-
-      <button class="eudde-btn"
-        onclick="iniciarExamen()">
-        Realizar examen
-      </button>
-    </div>
-  `;
-}
-
-/* =====================================================
-   CONTENIDO DEL MÓDULO
-===================================================== */
 
 function abrirModulo(indice) {
-  const datos = buscarMateria(EUDDE.materia);
+ EUDDE.moduloActual = indice;
+ const materia = materias[EUDDE.materiaActual];
+ const temas = materia.modulos[indice];
+ const app = prepararCatalogo();
 
-  if (!datos || !datos.temas[indice]) return;
-
-  EUDDE.temaActual = datos.temas[indice];
-
-  const app = obtenerContenedor();
-
-  app.innerHTML = `
-    <button class="eudde-btn eudde-btn-sec"
-      onclick="mostrarModulos('${EUDDE.materia}')">
-      ← Volver a módulos
-    </button>
-
-    <h2 class="eudde-titulo">${EUDDE.temaActual}</h2>
-
-    <div class="eudde-card">
-      <h3>Clase explicativa</h3>
-
-      <p>
-        En este módulo aprenderás sobre ${EUDDE.temaActual}.
-        Es importante reconocer sus conceptos principales,
-        comprender sus características y relacionarlos con
-        ejemplos de la vida diaria y de tu materia.
-      </p>
-
-      <h3>¿Qué debes aprender?</h3>
-
-      <ul>
-        <li>Reconocer el concepto del tema.</li>
-        <li>Identificar sus características principales.</li>
-        <li>Comprender su utilidad e importancia.</li>
-        <li>Aplicar lo aprendido mediante ejercicios.</li>
-      </ul>
-
-      <h3>Actividad práctica</h3>
-
-      <p>
-        Repasa la explicación y realiza la evaluación de
-        10 preguntas para comprobar tus conocimientos.
-      </p>
-
-      <button class="eudde-btn"
-        onclick="iniciarActividad()">
-        Iniciar actividad
-      </button>
-    </div>
-  `;
+ app.innerHTML = `
+ <button class="eudde-btn eudde-volver" onclick="mostrarModulos(${EUDDE.materiaActual})">← Volver a módulos</button>
+ <h1 class="eudde-titulo">Módulo ${indice+1}</h1>
+ <h2>${materia.nombre}</h2>
+ ${temas.map((tema,i)=>{
+ const contenido = obtenerContenido(tema);
+ return `
+ <article class="eudde-leccion">
+ <h2>${i+1}. ${tema}</h2>
+ <h3>Objetivo de aprendizaje</h3>
+ <p>Comprender ${tema.toLowerCase()} y reconocer su importancia y aplicación dentro de ${materia.nombre}.</p>
+ <h3>Desarrollo de la clase</h3>
+ <p class="eudde-texto">${contenido.explicacion}</p>
+ <h3>Ejemplo práctico</h3>
+ <p class="eudde-texto">${contenido.ejemplo}</p>
+ <h3>Video educativo</h3>
+ <a class="eudde-video" href="${videoUrl(tema)}" target="_blank" rel="noopener">▶ Buscar video educativo: ${tema}</a>
+ <h3>Resumen</h3>
+ <p>${contenido.resumen}</p>
+ </article>`;
+ }).join("")}
+ <button class="eudde-btn" onclick="iniciarActividad()">Realizar actividad de 10 preguntas</button>`;
 }
 
-/* =====================================================
-   EVALUACIONES
-===================================================== */
+function crearPreguntas() {
+ const materia = materias[EUDDE.materiaActual];
+ const tema = materia.modulos[EUDDE.moduloActual][0];
+
+ return Array.from({length:10},(_,i)=>({
+ pregunta:`¿Cuál es la mejor forma de aprender y comprender ${tema}?`,
+ opciones:[
+ "Comprender sus conceptos y aplicarlos en ejemplos.",
+ "Memorizar palabras sin entenderlas.",
+ "Evitar practicar el contenido.",
+ "Ignorar las explicaciones."
+ ],
+ correcta:0
+ }));
+}
 
 function iniciarActividad() {
-  iniciarEvaluacion("Actividad", EUDDE.temaActual);
+ EUDDE.tipoEvaluacion="actividad";
+ comenzarEvaluacion();
 }
 
 function iniciarExamen() {
-  const datos = buscarMateria(EUDDE.materia);
-  if (!datos) return;
-
-  const preguntas = [];
-
-  datos.temas.forEach(tema => {
-    crearPreguntas(tema, 2).forEach(p => {
-      preguntas.push({
-        ...p,
-        tema
-      });
-    });
-  });
-
-  iniciarEvaluacion(
-    "Examen final",
-    EUDDE.materia,
-    preguntas.slice(0, EUDDE.preguntasExamen)
-  );
+ EUDDE.tipoEvaluacion="examen";
+ comenzarEvaluacion();
 }
 
-function iniciarEvaluacion(tipo, tema, preguntasPersonalizadas) {
-  EUDDE.evaluacionActual = preguntasPersonalizadas ||
-    crearPreguntas(tema, EUDDE.preguntasActividad);
-
-  EUDDE.respuestas = new Array(
-    EUDDE.evaluacionActual.length
-  ).fill(null);
-
-  EUDDE.tipoEvaluacion = tipo;
-  EUDDE.temaEvaluacion = tema;
-
-  mostrarPregunta(0);
+function comenzarEvaluacion() {
+ EUDDE.preguntas=crearPreguntas();
+ EUDDE.respuestas=[];
+ EUDDE.pregunta=0;
+ EUDDE.correctas=0;
+ mostrarPregunta();
 }
 
-function mostrarPregunta(indice) {
-  const app = obtenerContenedor();
-  const preguntas = EUDDE.evaluacionActual;
-  const p = preguntas[indice];
+function mostrarPregunta() {
+ const pregunta=EUDDE.preguntas[EUDDE.pregunta];
+ const app=prepararCatalogo();
 
-  if (!p) return;
-
-  app.innerHTML = `
-    <button class="eudde-btn eudde-btn-sec"
-      onclick="volverAContenido()">
-      ← Salir de evaluación
-    </button>
-
-    <h2 class="eudde-titulo">${EUDDE.tipoEvaluacion}</h2>
-
-    <p class="eudde-subtitulo">
-      Pregunta ${indice + 1} de ${preguntas.length}
-    </p>
-
-    <div class="eudde-progreso">
-      <div style="width:${((indice + 1) / preguntas.length) * 100}%"></div>
-    </div>
-
-    <div class="eudde-card">
-      <h3>${p.pregunta}</h3>
-
-      ${p.opciones.map((opcion, i) => `
-        <label class="eudde-opcion">
-          <input
-            type="radio"
-            name="respuesta"
-            value="${i}"
-            ${EUDDE.respuestas[indice] === i ? "checked" : ""}
-            onchange="guardarRespuesta(${indice},${i})"
-          >
-          ${opcion}
-        </label>
-      `).join("")}
-
-      <div style="margin-top:20px">
-        ${indice > 0 ? `
-          <button class="eudde-btn eudde-btn-sec"
-            onclick="mostrarPregunta(${indice - 1})">
-            Anterior
-          </button>
-        ` : ""}
-
-        ${indice < preguntas.length - 1 ? `
-          <button class="eudde-btn"
-            onclick="siguientePregunta(${indice})">
-            Siguiente
-          </button>
-        ` : `
-          <button class="eudde-btn"
-            onclick="finalizarEvaluacion()">
-            Finalizar evaluación
-          </button>
-        `}
-      </div>
-    </div>
-  `;
+ app.innerHTML=`
+ <h2 class="eudde-titulo">${EUDDE.tipoEvaluacion==="actividad"?"Actividad":"Examen"}</h2>
+ <p>Pregunta ${EUDDE.pregunta+1} de 10</p>
+ <div class="eudde-leccion">
+ <h3>${pregunta.pregunta}</h3>
+ ${pregunta.opciones.map((op,i)=>`
+ <label class="eudde-opcion">
+ <input type="radio" name="respuesta" value="${i}">
+ ${op}
+ </label>`).join("")}
+ <button class="eudde-btn" onclick="siguientePregunta()">Continuar</button>
+ </div>`;
 }
 
-function guardarRespuesta(indice, respuesta) {
-  EUDDE.respuestas[indice] = respuesta;
+function siguientePregunta() {
+ const seleccion=document.querySelector('input[name="respuesta"]:checked');
+ if(!seleccion){alert("Selecciona una respuesta.");return;}
+
+ const pregunta=EUDDE.preguntas[EUDDE.pregunta];
+ if(Number(seleccion.value)===pregunta.correcta)EUDDE.correctas++;
+
+ EUDDE.pregunta++;
+
+ if(EUDDE.pregunta<EUDDE.preguntas.length)mostrarPregunta();
+ else mostrarResultado();
 }
 
-function siguientePregunta(indice) {
-  if (EUDDE.respuestas[indice] === null) {
-    alert("Selecciona una respuesta antes de continuar.");
-    return;
-  }
+function mostrarResultado() {
+ const nota=EUDDE.correctas;
+ const app=prepararCatalogo();
 
-  mostrarPregunta(indice + 1);
+ app.innerHTML=`
+ <div class="eudde-leccion" style="text-align:center">
+ <h1 class="eudde-titulo">¡Evaluación terminada!</h1>
+ <h2>Tu calificación: ${nota}/10</h2>
+ <p>Respuestas correctas: ${EUDDE.correctas} de 10.</p>
+ <button class="eudde-btn" onclick="abrirModulo(${EUDDE.moduloActual})">Volver a la clase</button>
+ <button class="eudde-btn eudde-volver" onclick="mostrarInicio()">Volver a materias</button>
+ </div>`;
 }
 
-function finalizarEvaluacion() {
-  if (EUDDE.respuestas.some(r => r === null)) {
-    alert("Responde todas las preguntas antes de finalizar.");
-    return;
-  }
+window.mostrarInicio=mostrarInicio;
+window.mostrarModulos=mostrarModulos;
+window.abrirModulo=abrirModulo;
+window.iniciarActividad=iniciarActividad;
+window.iniciarExamen=iniciarExamen;
+window.mostrarPregunta=mostrarPregunta;
+window.siguientePregunta=siguientePregunta;
 
-  let correctas = 0;
-
-  EUDDE.evaluacionActual.forEach((p, i) => {
-    if (EUDDE.respuestas[i] === p.correcta) {
-      correctas++;
-    }
-  });
-
-  const nota = (
-    correctas / EUDDE.evaluacionActual.length
-  ) * 10;
-
-  const registro = {
-    materia: EUDDE.materia,
-    tema: EUDDE.temaEvaluacion,
-    tipo: EUDDE.tipoEvaluacion,
-    correctas,
-    total: EUDDE.evaluacionActual.length,
-    nota: Number(nota.toFixed(2)),
-    fecha: new Date().toLocaleString()
-  };
-
-  EUDDE.historial.unshift(registro);
-
-  localStorage.setItem(
-    "eudde_historial",
-    JSON.stringify(EUDDE.historial)
-  );
-
-  mostrarResultado(correctas, nota);
-}
-
-/* =====================================================
-   RESULTADOS
-===================================================== */
-
-function mostrarResultado(correctas, nota) {
-  const app = obtenerContenedor();
-  const preguntas = EUDDE.evaluacionActual;
-
-  app.innerHTML = `
-    <h2 class="eudde-titulo">Resultado de tu evaluación</h2>
-
-    <div class="eudde-nota">
-      <h1>${nota.toFixed(2)}/10</h1>
-
-      <h3>
-        ${nota >= 7
-          ? "¡Buen trabajo!"
-          : "Puedes seguir practicando."}
-      </h3>
-
-      <p>
-        Respuestas correctas: ${correctas} de ${preguntas.length}.
-      </p>
-    </div>
-
-    <h3>Revisión de respuestas</h3>
-
-    <div class="eudde-lista">
-      ${preguntas.map((p, i) => {
-        const bien = EUDDE.respuestas[i] === p.correcta;
-
-        return `
-          <div class="eudde-item">
-            <p><strong>${i + 1}. ${p.pregunta}</strong></p>
-
-            <p class="${bien
-              ? "eudde-correcta"
-              : "eudde-incorrecta"}">
-              ${bien ? "Correcta" : "Incorrecta"}
-            </p>
-
-            <p>
-              Tu respuesta:
-              ${p.opciones[EUDDE.respuestas[i]]}
-            </p>
-
-            <p>
-              Respuesta correcta:
-              ${p.opciones[p.correcta]}
-            </p>
-
-            <p>${p.explicacion}</p>
-          </div>
-        `;
-      }).join("")}
-    </div>
-
-    <button class="eudde-btn"
-      onclick="mostrarModulos('${EUDDE.materia}')">
-      Volver a la materia
-    </button>
-
-    <button class="eudde-btn eudde-btn-sec"
-      onclick="mostrarHistorial()">
-      Ver historial
-    </button>
-  `;
-}
-
-function volverAContenido() {
-  if (EUDDE.tipoEvaluacion === "Examen final") {
-    mostrarModulos(EUDDE.materia);
-  } else {
-    const datos = buscarMateria(EUDDE.materia);
-    const indice = datos.temas.indexOf(EUDDE.temaActual);
-
-    abrirModulo(indice);
-  }
-}
-
-/* =====================================================
-   HISTORIAL
-===================================================== */
-
-function mostrarHistorial() {
-  const app = obtenerContenedor();
-
-  EUDDE.historial = JSON.parse(
-    localStorage.getItem("eudde_historial") || "[]"
-  );
-
-  app.innerHTML = `
-    <button class="eudde-btn eudde-btn-sec"
-      onclick="mostrarInicio()">
-      ← Inicio
-    </button>
-
-    <h2 class="eudde-titulo">
-      Mi historial de evaluaciones
-    </h2>
-
-    ${EUDDE.historial.length === 0
-      ? `<p>Aún no tienes evaluaciones realizadas.</p>`
-      : `
-        <div class="eudde-lista">
-          ${EUDDE.historial.map(h => `
-            <div class="eudde-item">
-              <h3>${h.materia}</h3>
-
-              <p>${h.tipo}: ${h.tema}</p>
-
-              <p>
-                Nota:
-                <strong>${h.nota}/10</strong>
-              </p>
-
-              <p>
-                Correctas: ${h.correctas}/${h.total}
-              </p>
-
-              <small>${h.fecha}</small>
-            </div>
-          `).join("")}
-        </div>
-      `
-    }
-  `;
-}
-
-/* =====================================================
-   INICIO AUTOMÁTICO
-===================================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-  instalarEstilos();
-  prepararCatalogo();
-  mostrarInicio();
+document.addEventListener("DOMContentLoaded",()=>{
+ estilos();
+ prepararCatalogo();
+ mostrarInicio();
 });
-
-/* =====================================================
-   FUNCIONES DISPONIBLES PARA LOS BOTONES
-===================================================== */
-
-window.mostrarInicio = mostrarInicio;
-window.mostrarModulos = mostrarModulos;
-window.mostrarModulosPorIndice = mostrarModulosPorIndice;
-window.abrirModulo = abrirModulo;
-window.iniciarActividad = iniciarActividad;
-window.iniciarExamen = iniciarExamen;
-window.mostrarHistorial = mostrarHistorial;
-window.guardarRespuesta = guardarRespuesta;
-window.siguientePregunta = siguientePregunta;
-window.finalizarEvaluacion = finalizarEvaluacion;
-window.mostrarPregunta = mostrarPregunta;
-window.volverAContenido = volverAContenido;
