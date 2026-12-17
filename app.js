@@ -2,8 +2,12 @@
 /* =========================================================
    EUDDE CAMPUS VIRTUAL
    15 MATERIAS - 75 MODULOS
-   Clases, ejemplos, videos y actividades
+   CLASES, EJEMPLOS, VIDEOS Y ACTIVIDADES VARIADAS
 ========================================================= */
+
+/* =========================
+   1. LAS 15 MATERIAS
+========================= */
 
 const materias = [
 {
@@ -188,14 +192,23 @@ const materias = [
 }
 ];
 
+/* =========================
+   2. ESTADO DEL SISTEMA
+========================= */
+
 const EUDDE = {
  materiaActual:null,
  moduloActual:null,
  respuestas:[],
  pregunta:0,
  correctas:0,
+ preguntas:[],
  tipoEvaluacion:"actividad"
 };
+
+/* =========================
+   3. CONTENIDOS ESPECIALES
+========================= */
 
 const contenidoEspecial = {
  "Introducción a la programación": {
@@ -355,16 +368,25 @@ Después, explica con tus propias palabras qué aprendiste y escribe un ejemplo 
  };
 }
 
+/* =========================
+   4. VIDEOS
+========================= */
+
 function videoUrl(tema) {
  return "https://www.youtube.com/results?search_query=" +
  encodeURIComponent(tema + " explicación educativa");
 }
+
+/* =========================
+   5. PREPARAR CATÁLOGO
+========================= */
 
 function prepararCatalogo() {
  let contenedor = document.getElementById("eudde-app");
 
  if (!contenedor) {
   const seccion = document.querySelector(".courses");
+
   if (seccion) {
    seccion.innerHTML = '<div id="eudde-app"></div>';
    contenedor = document.getElementById("eudde-app");
@@ -380,11 +402,17 @@ function prepararCatalogo() {
  return contenedor;
 }
 
+/* =========================
+   6. ESTILOS
+========================= */
+
 function estilos() {
  if (document.getElementById("eudde-estilos")) return;
 
  const style = document.createElement("style");
+
  style.id = "eudde-estilos";
+
  style.textContent = `
  #eudde-app{padding:30px 5%;font-family:Arial,sans-serif;color:#26334b}
  .eudde-titulo{text-align:center;color:#6428b5;margin-bottom:10px}
@@ -399,16 +427,25 @@ function estilos() {
  .eudde-btn:hover{background:#482087}
  .eudde-volver{background:#eee3ff;color:#6428b5}
  .eudde-modulo{background:white;padding:19px;margin:13px 0;border-radius:12px;border:1px solid #e5d8fa}
- .eudde-leccion{background:white;padding:25px;border-radius:15px;line-height:1.8;box-shadow:0 3px 15px #0001}
+ .eudde-leccion{background:white;padding:25px;border-radius:15px;line-height:1.8;box-shadow:0 3px 15px #0001;margin:18px 0}
  .eudde-leccion h2,.eudde-leccion h3{color:#6428b5}
  .eudde-video{display:block;background:#eee3ff;padding:15px;border-radius:10px;color:#6428b5;margin:15px 0;text-decoration:none;font-weight:bold}
  .eudde-opcion{display:block;background:#f5f0fc;padding:12px;border-radius:8px;margin:9px 0;cursor:pointer}
+ .eudde-opcion:hover{background:#eee3ff}
  .eudde-opcion input{margin-right:9px}
  .eudde-texto{white-space:pre-line}
+ .eudde-progreso{height:8px;background:#eee3ff;border-radius:10px;margin:15px 0;overflow:hidden}
+ .eudde-progreso div{height:100%;background:#6428b5;border-radius:10px}
+ .eudde-campo{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin-top:10px}
  @media(max-width:600px){#eudde-app{padding:18px 12px}.eudde-leccion{padding:16px}}
  `;
+
  document.head.appendChild(style);
 }
+
+/* =========================
+   7. MOSTRAR LAS 15 MATERIAS
+========================= */
 
 function mostrarInicio() {
  const app = prepararCatalogo();
@@ -416,81 +453,257 @@ function mostrarInicio() {
  app.innerHTML = `
  <h1 class="eudde-titulo">Nuestras 15 materias</h1>
  <p class="eudde-subtitulo">Aprende, practica y desarrolla nuevos conocimientos.</p>
+
  <div class="eudde-grid">
  ${materias.map((m,i)=>`
  <article class="eudde-card">
  <img src="${m.imagen}" alt="${m.nombre}" loading="lazy">
+
  <div class="eudde-card-info">
  <h3>${m.icono} ${m.nombre}</h3>
  <p>5 módulos de aprendizaje.</p>
- <button class="eudde-btn" onclick="mostrarModulos(${i})">Entrar a la materia</button>
+ <button class="eudde-btn" onclick="mostrarModulos(${i})">
+ Entrar a la materia
+ </button>
  </div>
- </article>`).join("")}
- </div>`;
+ </article>
+ `).join("")}
+ </div>
+ `;
 }
+
+/* =========================
+   8. MOSTRAR LOS MÓDULOS
+========================= */
 
 function mostrarModulos(indice) {
  EUDDE.materiaActual = indice;
+
  const materia = materias[indice];
  const app = prepararCatalogo();
 
  app.innerHTML = `
- <button class="eudde-btn eudde-volver" onclick="mostrarInicio()">← Volver a materias</button>
+ <button class="eudde-btn eudde-volver" onclick="mostrarInicio()">
+ ← Volver a materias
+ </button>
+
  <h1 class="eudde-titulo">${materia.icono} ${materia.nombre}</h1>
  <p class="eudde-subtitulo">Selecciona el módulo que deseas estudiar.</p>
+
  ${materia.modulos.map((modulo,i)=>`
  <div class="eudde-modulo">
  <h3>Módulo ${i+1}: ${modulo[0]}</h3>
  <p>Esta clase contiene cinco temas de aprendizaje.</p>
- <button class="eudde-btn" onclick="abrirModulo(${i})">Ver temas</button>
- </div>`).join("")}`;
+
+ <button class="eudde-btn" onclick="abrirModulo(${i})">
+ Ver temas
+ </button>
+ </div>
+ `).join("")}
+ `;
 }
+
+/* =========================
+   9. ABRIR LAS CLASES
+========================= */
 
 function abrirModulo(indice) {
  EUDDE.moduloActual = indice;
+
  const materia = materias[EUDDE.materiaActual];
  const temas = materia.modulos[indice];
  const app = prepararCatalogo();
 
  app.innerHTML = `
- <button class="eudde-btn eudde-volver" onclick="mostrarModulos(${EUDDE.materiaActual})">← Volver a módulos</button>
+ <button class="eudde-btn eudde-volver"
+ onclick="mostrarModulos(${EUDDE.materiaActual})">
+ ← Volver a módulos
+ </button>
+
  <h1 class="eudde-titulo">Módulo ${indice+1}</h1>
  <h2>${materia.nombre}</h2>
+
  ${temas.map((tema,i)=>{
  const contenido = obtenerContenido(tema);
+
  return `
  <article class="eudde-leccion">
  <h2>${i+1}. ${tema}</h2>
+
  <h3>Objetivo de aprendizaje</h3>
- <p>Comprender ${tema.toLowerCase()} y reconocer su importancia y aplicación dentro de ${materia.nombre}.</p>
+ <p>
+ Comprender ${tema.toLowerCase()} y reconocer su importancia
+ y aplicación dentro de ${materia.nombre}.
+ </p>
+
  <h3>Desarrollo de la clase</h3>
  <p class="eudde-texto">${contenido.explicacion}</p>
+
  <h3>Ejemplo práctico</h3>
  <p class="eudde-texto">${contenido.ejemplo}</p>
+
  <h3>Video educativo</h3>
- <a class="eudde-video" href="${videoUrl(tema)}" target="_blank" rel="noopener">▶ Buscar video educativo: ${tema}</a>
+ <a class="eudde-video" href="${videoUrl(tema)}"
+ target="_blank" rel="noopener">
+ ▶ Buscar video educativo: ${tema}
+ </a>
+
  <h3>Resumen</h3>
  <p>${contenido.resumen}</p>
- </article>`;
+ </article>
+ `;
  }).join("")}
- <button class="eudde-btn" onclick="iniciarActividad()">Realizar actividad de 10 preguntas</button>`;
+
+ <button class="eudde-btn" onclick="iniciarActividad()">
+ Realizar actividad de 10 preguntas
+ </button>
+
+ <button class="eudde-btn eudde-volver" onclick="iniciarExamen()">
+ Realizar examen de 20 preguntas
+ </button>
+ `;
 }
 
-function crearPreguntas() {
- const materia = materias[EUDDE.materiaActual];
- const tema = materia.modulos[EUDDE.moduloActual][0];
+/* =========================================================
+   10. ARCHIVOS DE ACTIVIDADES POR MATERIA
+========================================================= */
 
- return Array.from({length:10},(_,i)=>({
- pregunta:`¿Cuál es la mejor forma de aprender y comprender ${tema}?`,
- opciones:[
- "Comprender sus conceptos y aplicarlos en ejemplos.",
- "Memorizar palabras sin entenderlas.",
- "Evitar practicar el contenido.",
- "Ignorar las explicaciones."
- ],
- correcta:0
- }));
+const archivosActividades = {
+ 0:{archivo:"actividades/programacion.js",variable:"actividadesProgramacion"},
+ 1:{archivo:"actividades/desarrollo-web.js",variable:"actividadesDesarrolloWeb"},
+ 2:{archivo:"actividades/bases-datos.js",variable:"actividadesBasesDatos"},
+ 3:{archivo:"actividades/sistemas-operativos.js",variable:"actividadesSistemasOperativos"},
+ 4:{archivo:"actividades/redes-conectividad.js",variable:"actividadesRedesConectividad"},
+ 5:{archivo:"actividades/soporte-tecnico.js",variable:"actividadesSoporteTecnico"},
+ 6:{archivo:"actividades/aplicaciones-ofimaticas.js",variable:"actividadesAplicacionesOfimaticas"},
+ 7:{archivo:"actividades/seguridad-informatica.js",variable:"actividadesSeguridadInformatica"},
+ 8:{archivo:"actividades/inteligencia-artificial.js",variable:"actividadesInteligenciaArtificial"},
+ 9:{archivo:"actividades/etica-ciudadania.js",variable:"actividadesEticaCiudadania"},
+ 10:{archivo:"actividades/matematicas.js",variable:"actividadesMatematicas"},
+ 11:{archivo:"actividades/fisica.js",variable:"actividadesFisica"},
+ 12:{archivo:"actividades/lengua-literatura.js",variable:"actividadesLenguaLiteratura"},
+ 13:{archivo:"actividades/ingles.js",variable:"actividadesIngles"},
+ 14:{archivo:"actividades/emprendimiento.js",variable:"actividadesEmprendimiento"}
+};
+
+const scriptsCargados = {};
+
+function mezclarArray(array) {
+ const copia = [...array];
+
+ for(let i=copia.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copia[i],copia[j]]=[copia[j],copia[i]];
+ }
+
+ return copia;
 }
+
+/* =========================
+   11. CARGAR ARCHIVOS
+========================= */
+
+function cargarArchivoActividades(indice) {
+ return new Promise((resolve,reject)=>{
+  const configuracion=archivosActividades[indice];
+
+  if(!configuracion){
+   reject(new Error("No existe la configuración de esta materia."));
+   return;
+  }
+
+  if(window[configuracion.variable]){
+   resolve(window[configuracion.variable]);
+   return;
+  }
+
+  if(scriptsCargados[indice]){
+   scriptsCargados[indice].then(resolve).catch(reject);
+   return;
+  }
+
+  scriptsCargados[indice]=new Promise((res,rej)=>{
+   const script=document.createElement("script");
+
+   script.src=configuracion.archivo;
+
+   script.onload=()=>{
+    const datos=window[configuracion.variable];
+
+    if(!datos){
+     rej(new Error("El archivo no contiene el objeto de actividades esperado."));
+     return;
+    }
+
+    res(datos);
+   };
+
+   script.onerror=()=>{
+    delete scriptsCargados[indice];
+    rej(new Error("No se encuentra el archivo de actividades de esta materia."));
+   };
+
+   document.body.appendChild(script);
+  });
+
+  scriptsCargados[indice].then(resolve).catch(reject);
+ });
+}
+
+async function obtenerPreguntasMateria(indiceMateria,indiceModulo) {
+ const datos=await cargarArchivoActividades(indiceMateria);
+
+ if(!datos.modulos || !datos.modulos[indiceModulo]){
+  throw new Error("Todavía no hay actividades para este módulo.");
+ }
+
+ const preguntas=datos.modulos[indiceModulo].actividades;
+
+ if(!preguntas || preguntas.length===0){
+  throw new Error("Este módulo todavía no tiene preguntas.");
+ }
+
+ return preguntas;
+}
+
+/* =========================
+   12. PREPARAR PREGUNTAS
+========================= */
+
+function prepararPregunta(pregunta) {
+ const copia=JSON.parse(JSON.stringify(pregunta));
+
+ if(copia.tipo==="seleccion"){
+  const opcionesOriginales=copia.opciones;
+  const correctaOriginal=copia.correcta;
+
+  const mezcladas=mezclarArray(
+   opcionesOriginales.map((texto,indice)=>({
+    texto,
+    correcta:indice===correctaOriginal
+   }))
+  );
+
+  copia.opciones=mezcladas.map(o=>o.texto);
+  copia.correcta=mezcladas.findIndex(o=>o.correcta);
+ }
+
+ if(copia.tipo==="ordenar"){
+  copia.elementosMezclados=mezclarArray(copia.elementos);
+ }
+
+ if(copia.tipo==="relacionar"){
+  copia.definicionesMezcladas=mezclarArray(
+   copia.pares.map(p=>p.definicion)
+  );
+ }
+
+ return copia;
+}
+
+/* =========================
+   13. INICIAR ACTIVIDADES
+========================= */
 
 function iniciarActividad() {
  EUDDE.tipoEvaluacion="actividad";
@@ -502,58 +715,365 @@ function iniciarExamen() {
  comenzarEvaluacion();
 }
 
-function comenzarEvaluacion() {
- EUDDE.preguntas=crearPreguntas();
- EUDDE.respuestas=[];
- EUDDE.pregunta=0;
- EUDDE.correctas=0;
- mostrarPregunta();
+async function comenzarEvaluacion() {
+ const app=prepararCatalogo();
+
+ app.innerHTML=`
+ <div class="eudde-leccion" style="text-align:center">
+ <h2 class="eudde-titulo">Preparando evaluación</h2>
+ <p>Cargando las actividades de la materia...</p>
+ </div>
+ `;
+
+ try{
+  let preguntasSeleccionadas;
+
+  if(EUDDE.tipoEvaluacion==="examen"){
+   const datos=await cargarArchivoActividades(EUDDE.materiaActual);
+   const todas=datos.modulos.flatMap(m=>m.actividades);
+
+   if(todas.length<20){
+    throw new Error("Se necesitan al menos 20 preguntas para este examen.");
+   }
+
+   preguntasSeleccionadas=mezclarArray(todas).slice(0,20);
+
+  }else{
+   const preguntasModulo=await obtenerPreguntasMateria(
+    EUDDE.materiaActual,
+    EUDDE.moduloActual
+   );
+
+   if(preguntasModulo.length<10){
+    throw new Error("Este módulo necesita al menos 10 preguntas.");
+   }
+
+   preguntasSeleccionadas=mezclarArray(preguntasModulo).slice(0,10);
+  }
+
+  EUDDE.preguntas=preguntasSeleccionadas.map(prepararPregunta);
+  EUDDE.respuestas=[];
+  EUDDE.pregunta=0;
+  EUDDE.correctas=0;
+
+  mostrarPregunta();
+
+ }catch(error){
+  app.innerHTML=`
+  <div class="eudde-leccion">
+   <h2 class="eudde-titulo">Actividades no disponibles</h2>
+   <p>${error.message}</p>
+   <button class="eudde-btn" onclick="abrirModulo(${EUDDE.moduloActual})">
+    Volver al módulo
+   </button>
+  </div>
+  `;
+ }
 }
+
+/* =========================
+   14. NOMBRES DE ACTIVIDADES
+========================= */
+
+function nombreTipoActividad(tipo) {
+ const nombres={
+  seleccion:"Selección múltiple",
+  verdadero_falso:"Verdadero o falso",
+  completar:"Completar palabras u oraciones",
+  relacionar:"Relacionar conceptos",
+  ordenar:"Ordenar pasos"
+ };
+
+ return nombres[tipo]||"Actividad";
+}
+
+/* =========================
+   15. MOSTRAR PREGUNTAS
+========================= */
 
 function mostrarPregunta() {
  const pregunta=EUDDE.preguntas[EUDDE.pregunta];
  const app=prepararCatalogo();
 
+ let contenido="";
+
+ if(pregunta.tipo==="seleccion"){
+  contenido=pregunta.opciones.map((op,i)=>`
+   <label class="eudde-opcion">
+    <input type="radio" name="respuesta" value="${i}">
+    ${op}
+   </label>
+  `).join("");
+ }
+
+ else if(pregunta.tipo==="verdadero_falso"){
+  contenido=`
+   <label class="eudde-opcion">
+    <input type="radio" name="respuesta" value="true">
+    Verdadero
+   </label>
+
+   <label class="eudde-opcion">
+    <input type="radio" name="respuesta" value="false">
+    Falso
+   </label>
+  `;
+ }
+
+ else if(pregunta.tipo==="completar"){
+  contenido=`
+   <p>Escribe la palabra o respuesta que falta:</p>
+   <input
+    type="text"
+    id="respuestaCompletar"
+    class="eudde-campo"
+    placeholder="Escribe tu respuesta"
+    autocomplete="off"
+   >
+  `;
+ }
+
+ else if(pregunta.tipo==="relacionar"){
+  contenido=`
+   <p>Selecciona la definición que corresponde a cada concepto.</p>
+
+   ${pregunta.pares.map((par,i)=>`
+    <div style="margin:15px 0;padding:12px;background:#f5f0fc;border-radius:9px">
+     <strong>${par.concepto}</strong>
+
+     <select name="relacion-${i}" class="eudde-campo">
+      <option value="">Selecciona una definición</option>
+
+      ${pregunta.definicionesMezcladas.map(def=>`
+       <option value="${def}">${def}</option>
+      `).join("")}
+     </select>
+    </div>
+   `).join("")}
+  `;
+ }
+
+ else if(pregunta.tipo==="ordenar"){
+  contenido=`
+   <p>Coloca cada paso en el orden correcto. Escribe su posición.</p>
+
+   ${pregunta.elementosMezclados.map((elemento,i)=>`
+    <div style="display:flex;align-items:center;gap:12px;margin:12px 0;background:#f5f0fc;padding:12px;border-radius:9px">
+     <input
+      type="number"
+      name="orden-${i}"
+      min="1"
+      max="${pregunta.elementos.length}"
+      placeholder="N.º"
+      style="width:65px;padding:10px;border:1px solid #ddd;border-radius:7px"
+     >
+     <span>${elemento}</span>
+    </div>
+   `).join("")}
+  `;
+ }
+
  app.innerHTML=`
- <h2 class="eudde-titulo">${EUDDE.tipoEvaluacion==="actividad"?"Actividad":"Examen"}</h2>
- <p>Pregunta ${EUDDE.pregunta+1} de 10</p>
- <div class="eudde-leccion">
- <h3>${pregunta.pregunta}</h3>
- ${pregunta.opciones.map((op,i)=>`
- <label class="eudde-opcion">
- <input type="radio" name="respuesta" value="${i}">
- ${op}
- </label>`).join("")}
- <button class="eudde-btn" onclick="siguientePregunta()">Continuar</button>
- </div>`;
+  <button class="eudde-btn eudde-volver"
+   onclick="abrirModulo(${EUDDE.moduloActual})">
+   ← Salir de la actividad
+  </button>
+
+  <div class="eudde-leccion">
+   <h2 class="eudde-titulo">
+    ${EUDDE.tipoEvaluacion==="actividad"?"Actividad":"Examen"}
+   </h2>
+
+   <p>
+    Pregunta ${EUDDE.pregunta+1}
+    de ${EUDDE.preguntas.length}
+   </p>
+
+   <div class="eudde-progreso">
+    <div style="width:${((EUDDE.pregunta+1)/EUDDE.preguntas.length)*100}%"></div>
+   </div>
+
+   <span style="color:#6428b5;font-weight:bold">
+    Tipo: ${nombreTipoActividad(pregunta.tipo)}
+   </span>
+
+   <h3>${pregunta.pregunta}</h3>
+
+   ${contenido}
+
+   <button class="eudde-btn" onclick="siguientePregunta()">
+    ${EUDDE.pregunta===EUDDE.preguntas.length-1
+     ?"Finalizar evaluación"
+     :"Continuar"}
+   </button>
+  </div>
+ `;
 }
+
+/* =========================
+   16. COMPROBAR RESPUESTAS
+========================= */
+
+function normalizarRespuesta(valor) {
+ return String(valor)
+  .trim()
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .replace(/\s+/g," ");
+}
+
+function comprobarRespuesta(pregunta) {
+
+ if(pregunta.tipo==="seleccion"){
+  const seleccion=document.querySelector(
+   'input[name="respuesta"]:checked'
+  );
+
+  if(!seleccion)return null;
+
+  return Number(seleccion.value)===pregunta.correcta;
+ }
+
+ if(pregunta.tipo==="verdadero_falso"){
+  const seleccion=document.querySelector(
+   'input[name="respuesta"]:checked'
+  );
+
+  if(!seleccion)return null;
+
+  return (seleccion.value==="true")===pregunta.correcta;
+ }
+
+ if(pregunta.tipo==="completar"){
+  const campo=document.getElementById("respuestaCompletar");
+
+  if(!campo || !campo.value.trim())return null;
+
+  return normalizarRespuesta(campo.value)===
+   normalizarRespuesta(pregunta.respuesta);
+ }
+
+ if(pregunta.tipo==="relacionar"){
+  let correctas=0;
+
+  for(let i=0;i<pregunta.pares.length;i++){
+   const campo=document.querySelector(`[name="relacion-${i}"]`);
+
+   if(!campo || !campo.value)return null;
+
+   if(campo.value===pregunta.pares[i].definicion){
+    correctas++;
+   }
+  }
+
+  return correctas===pregunta.pares.length;
+ }
+
+ if(pregunta.tipo==="ordenar"){
+  const posiciones=[];
+
+  for(let i=0;i<pregunta.elementosMezclados.length;i++){
+   const campo=document.querySelector(`[name="orden-${i}"]`);
+
+   if(!campo || !campo.value)return null;
+
+   const posicion=Number(campo.value);
+
+   if(
+    !Number.isInteger(posicion)||
+    posicion<1||
+    posicion>pregunta.elementos.length
+   ){
+    return false;
+   }
+
+   posiciones.push(posicion);
+  }
+
+  if(new Set(posiciones).size!==posiciones.length){
+   return false;
+  }
+
+  return pregunta.elementosMezclados.every((elemento,i)=>{
+   const posicion=posiciones[i]-1;
+   return elemento===pregunta.elementos[posicion];
+  });
+ }
+
+ return false;
+}
+
+/* =========================
+   17. SIGUIENTE PREGUNTA
+========================= */
 
 function siguientePregunta() {
- const seleccion=document.querySelector('input[name="respuesta"]:checked');
- if(!seleccion){alert("Selecciona una respuesta.");return;}
-
  const pregunta=EUDDE.preguntas[EUDDE.pregunta];
- if(Number(seleccion.value)===pregunta.correcta)EUDDE.correctas++;
+ const resultado=comprobarRespuesta(pregunta);
 
+ if(resultado===null){
+  alert("Completa tu respuesta antes de continuar.");
+  return;
+ }
+
+ if(resultado===true){
+  EUDDE.correctas++;
+ }
+
+ EUDDE.respuestas.push(resultado);
  EUDDE.pregunta++;
 
- if(EUDDE.pregunta<EUDDE.preguntas.length)mostrarPregunta();
- else mostrarResultado();
+ if(EUDDE.pregunta<EUDDE.preguntas.length){
+  mostrarPregunta();
+ }else{
+  mostrarResultado();
+ }
 }
 
+/* =========================
+   18. RESULTADO FINAL
+========================= */
+
 function mostrarResultado() {
- const nota=EUDDE.correctas;
+ const total=EUDDE.preguntas.length;
+ const nota=(EUDDE.correctas/total)*10;
+ const notaFinal=nota.toFixed(2);
  const app=prepararCatalogo();
 
  app.innerHTML=`
- <div class="eudde-leccion" style="text-align:center">
- <h1 class="eudde-titulo">¡Evaluación terminada!</h1>
- <h2>Tu calificación: ${nota}/10</h2>
- <p>Respuestas correctas: ${EUDDE.correctas} de 10.</p>
- <button class="eudde-btn" onclick="abrirModulo(${EUDDE.moduloActual})">Volver a la clase</button>
- <button class="eudde-btn eudde-volver" onclick="mostrarInicio()">Volver a materias</button>
- </div>`;
+  <div class="eudde-leccion" style="text-align:center">
+   <h1 class="eudde-titulo">¡Evaluación terminada!</h1>
+
+   <h2 style="font-size:42px;color:#6428b5">
+    ${notaFinal}/10
+   </h2>
+
+   <p>Respuestas correctas: ${EUDDE.correctas} de ${total}.</p>
+   <p>Respuestas incorrectas: ${total-EUDDE.correctas}.</p>
+
+   <p>
+    ${EUDDE.correctas===total
+     ?"¡Excelente trabajo! Has respondido correctamente todas las preguntas."
+     :"Sigue practicando y repasando los contenidos para mejorar tu resultado."}
+   </p>
+
+   <button class="eudde-btn"
+    onclick="abrirModulo(${EUDDE.moduloActual})">
+    Volver a la clase
+   </button>
+
+   <button class="eudde-btn eudde-volver"
+    onclick="mostrarInicio()">
+    Volver a materias
+   </button>
+  </div>
+ `;
 }
+
+/* =========================
+   19. FUNCIONES GLOBALES
+========================= */
 
 window.mostrarInicio=mostrarInicio;
 window.mostrarModulos=mostrarModulos;
@@ -562,6 +1082,10 @@ window.iniciarActividad=iniciarActividad;
 window.iniciarExamen=iniciarExamen;
 window.mostrarPregunta=mostrarPregunta;
 window.siguientePregunta=siguientePregunta;
+
+/* =========================
+   20. INICIAR PLATAFORMA
+========================= */
 
 document.addEventListener("DOMContentLoaded",()=>{
  estilos();
